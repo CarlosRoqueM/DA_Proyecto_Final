@@ -1,5 +1,5 @@
 import UTIL.ModeloKnn;
-import UTIL.SeguridadClaves;
+import UTIL.Jwt;
 import UTIL.Sesion;
 import java.util.*;
 import java.io.*;
@@ -8,14 +8,20 @@ public final class PruebasFuncionales {
     private static int ok;
     private static void check(boolean b,String mensaje){if(!b)throw new AssertionError(mensaje);ok++;}
     public static void main(String[] args)throws Exception {
-        char[] clave="EjemploPruebas123!".toCharArray();
-        byte[] sal=SeguridadClaves.salNueva(),hash=SeguridadClaves.derivar(clave,sal,SeguridadClaves.ITERACIONES);
-        check(SeguridadClaves.verificar(clave,sal,SeguridadClaves.ITERACIONES,hash),"Verificar hash");
-        check(!SeguridadClaves.verificar("Incorrecta".toCharArray(),sal,SeguridadClaves.ITERACIONES,hash),"Rechazar clave");
+        String token=Jwt.crear(1,"test",Arrays.asList("Empleado"),60);
+        check(Jwt.valido(token),"JWT válido");
+        check(!Jwt.valido(token.substring(0,token.length()-2)+(token.endsWith("AA")?"BB":"AA")),"Firma alterada rechazada");
+        check(!Jwt.valido(Jwt.crear(1,"test",Arrays.asList("Empleado"),-1)),"JWT vencido rechazado");
+        String guardado=Jwt.crearClave("ClaveDePrueba1".toCharArray());
+        check(Jwt.verificarClave("ClaveDePrueba1".toCharArray(),guardado),"Clave correcta");
+        check(!Jwt.verificarClave("otraClave1".toCharArray(),guardado),"Clave incorrecta rechazada");
+        check(!guardado.contains("ClaveDePrueba1")&&guardado.length()<600,"Clave no visible y cabe en la columna");
         Sesion.cerrar();check(!Sesion.puedeEntrenar(),"Anónimo no entrena");
-        Sesion.iniciar("test","CONSULTA",1);check(!Sesion.puedeEntrenar(),"Consulta no entrena");
-        Sesion.iniciar("test","GERENTE_RRHH",1);check(Sesion.puedeEntrenar(),"Gerente entrena");
-        Sesion.iniciar("test","ADMIN",1);check(Sesion.puedeEntrenar(),"Admin entrena");
+        Map<String,String> permisos=Collections.singletonMap("Seguridad","V");
+        Sesion.iniciar(1,"test",Arrays.asList("Empleado"),permisos);check(!Sesion.puedeEntrenar(),"Empleado no entrena");
+        check(Sesion.puede("Seguridad",'V')&&!Sesion.puede("Seguridad",'C'),"Permisos por acción");
+        Sesion.iniciar(1,"test",Arrays.asList("Gerente RRHH"),permisos);check(Sesion.puedeEntrenar(),"Gerente entrena");
+        Sesion.iniciar(1,"test",Arrays.asList("Administrador"),permisos);check(Sesion.puedeEntrenar(),"Admin entrena");
         List<ModeloKnn.Ejemplo> filas=Arrays.asList(
            new ModeloKnn.Ejemplo(new double[]{1,3,0},1,"Inicial"),
            new ModeloKnn.Ejemplo(new double[]{2,4,0},1,"Inicial"),

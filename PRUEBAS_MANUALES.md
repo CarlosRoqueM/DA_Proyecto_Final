@@ -1,16 +1,16 @@
 # Registro de pruebas funcionales – BD_RRHH
 
-**Preparación:** conectar SQL Server, aplicar los dos scripts SQL y crear el primer administrador. Marcar REAL después de ejecutar cada prueba con capturas; **no se declara ninguna ejecutada aquí**.
+**Preparación:** conectar SQL Server, aplicar sql/01 y contar con un usuario Administrador. Marcar REAL después de ejecutar cada prueba con capturas; **no se declara ninguna ejecutada aquí**.
 
 | Nº | Módulo | Acción | Resultado esperado | Real / Evidencia |
 |---|---|---|---|---|
 | 01 | Inicio | Abrir aplicación sin iniciar sesión | Aparece login; menú no accesible | Pendiente |
 | 02 | Login | Clave incorrecta | Rechaza entrada | Pendiente |
-| 03 | Login | Usuario ADMIN correcto | Abre MDI | Pendiente |
-| 04 | Login | Usuario CONSULTA correcto | Abre MDI sin permiso de entrenar | Pendiente |
-| 05 | Seguridad | CONSULTA intenta entrenar KNN | Botón deshabilitado y servicio deniega | Pendiente |
-| 06 | Seguridad | GERENTE_RRHH entrena | Entrena si hay suficientes datos | Pendiente |
-| 07 | Seguridad | ADMIN crea usuario vinculado con IdEmpleado | Se inserta registro válido | Pendiente |
+| 03 | Login | Usuario Administrador correcto | Abre MDI | Pendiente |
+| 04 | Login | Usuario Empleado correcto | Abre MDI sin permiso de entrenar | Pendiente |
+| 05 | Seguridad | Empleado intenta entrenar KNN | Botón deshabilitado y servicio deniega | Pendiente |
+| 06 | Seguridad | Gerente RRHH entrena | Entrena si hay suficientes datos | Pendiente |
+| 07 | Seguridad | Administrador crea usuario vinculado con IdEmpleado | Se inserta registro válido | Pendiente |
 | 08 | Seguridad | Crear usuario para IdEmpleado inexistente | SQL rechaza por llave foránea | Pendiente |
 | 09 | CV | Elegir fecha inicio laboral desde calendario | Campo fecha yyyy-MM-dd | Pendiente |
 | 10 | CV | Elegir fecha fin laboral | Se muestra selección | Pendiente |
@@ -39,7 +39,7 @@
 | 33 | Reportes | Etnia y Habilidad simple / filtros | Registros correctos | Pendiente |
 | 34 | CRUD | Área / Empresa / Institución | Crear, editar, buscar y eliminar según reglas | Pendiente |
 | 35 | CRUD | Empleado / Contrato / CV | CRUD y reglas de integridad | Pendiente |
-| 36 | Documentación | Ejecutar prueba automática por BAT | PRUEBAS SUPERADAS: 12 | Pendiente |
+| 36 | Documentación | Ejecutar prueba automática por BAT | PRUEBAS SUPERADAS: 17 | Pendiente |
 
 ## Evidencias recomendadas
 
