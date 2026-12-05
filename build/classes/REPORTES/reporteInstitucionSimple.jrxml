@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0a36a870-35ef-48c6-a2b2-983c1c54451e">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     InstitucionAcad."IdInstitucion" AS InstitucionAcad_IdInstitucion,
+     InstitucionAcad."NombInstitucion" AS InstitucionAcad_NombInstitucion,
+     InstitucionAcad."TipInstitucion" AS InstitucionAcad_TipInstitucion,
+     InstitucionAcad."Tlf" AS InstitucionAcad_Tlf,
+     InstitucionAcad."Web" AS InstitucionAcad_Web
+FROM
+     "dbo"."InstitucionAcad" InstitucionAcad]]>
+	</queryString>
+	<field name="InstitucionAcad_IdInstitucion" class="java.lang.Integer"/>
+	<field name="InstitucionAcad_NombInstitucion" class="java.lang.String"/>
+	<field name="InstitucionAcad_TipInstitucion" class="java.lang.String"/>
+	<field name="InstitucionAcad_Tlf" class="java.lang.String"/>
+	<field name="InstitucionAcad_Web" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="27" splitType="Stretch">
+			<staticText>
+				<reportElement x="120" y="0" width="320" height="20" uuid="8fe0d55d-22a2-4155-a2b5-dd2451978427"/>
+				<textElement>
+					<font size="14" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE INSTITUCIONES ACADÉMICAS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="300" height="20" uuid="2dba0307-0f42-4b4f-9723-42e25d9c407a"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Lista de instituciones académicas registradas]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="23" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="45" height="20" uuid="79ae3676-40d2-43d1-9b70-81c4ec350ff2"/>
+				<text><![CDATA[Código]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="45" y="0" width="200" height="20" uuid="31eeaf17-1c1d-4b20-9ec0-a272b372297d"/>
+				<text><![CDATA[Nombre]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="245" y="0" width="80" height="20" uuid="30da1a88-18f7-4596-a85d-04682a835f0c"/>
+				<text><![CDATA[Tipo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="325" y="0" width="90" height="20" uuid="0deae542-95c1-4a17-b259-7aa6342edbfb"/>
+				<text><![CDATA[Teléfono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="415" y="0" width="140" height="20" uuid="839020fc-bd60-48a8-adf0-028704a0f044"/>
+				<text><![CDATA[Web]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="0" y="0" width="45" height="20" uuid="c4bc592c-a8ee-4fdd-9e26-abbb63cb4e3e"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_IdInstitucion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="45" y="0" width="200" height="20" uuid="7fc3e7cc-9b07-4896-ac9f-fc982cab5597"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_NombInstitucion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="245" y="0" width="80" height="20" uuid="ea1cadc4-aab0-48c4-bfc4-841deaad2018"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_TipInstitucion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="325" y="0" width="90" height="20" uuid="ceda2c16-7776-4eb3-b3f0-63bfd4b7ee22"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_Tlf}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="415" y="0" width="140" height="20" uuid="c1027c47-1f67-4da1-b03b-b632bdc14355"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_Web}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

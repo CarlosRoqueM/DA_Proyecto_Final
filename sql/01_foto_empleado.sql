@@ -1,0 +1,5 @@
+USE BD_RRHH;
+GO
+IF COL_LENGTH('dbo.Empleado', 'Foto') IS NULL
+    ALTER TABLE dbo.Empleado ADD Foto VARBINARY(MAX) NULL;
+GO

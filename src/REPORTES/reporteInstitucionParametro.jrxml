@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="188a3ea4-75cf-4570-bf00-a2fcf6517b09">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="parTipoInstitucion" class="java.lang.String">
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cantidadResultado" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[10]]></defaultValueExpression>
+	</parameter>
+	<queryString language="SQL">
+		<![CDATA[SELECT TOP ($P{cantidadResultado})
+     InstitucionAcad."IdInstitucion" AS InstitucionAcad_IdInstitucion,
+     InstitucionAcad."NombInstitucion" AS InstitucionAcad_NombInstitucion,
+     InstitucionAcad."TipInstitucion" AS InstitucionAcad_TipInstitucion,
+     InstitucionAcad."Tlf" AS InstitucionAcad_Tlf,
+     InstitucionAcad."Web" AS InstitucionAcad_Web
+FROM
+     "dbo"."InstitucionAcad" InstitucionAcad
+WHERE
+     (NULLIF(LTRIM(RTRIM($P{parTipoInstitucion})), '') IS NULL OR
+     InstitucionAcad."TipInstitucion" = $P{parTipoInstitucion})
+ORDER BY
+     InstitucionAcad."IdInstitucion";]]>
+	</queryString>
+	<field name="InstitucionAcad_IdInstitucion" class="java.lang.Integer"/>
+	<field name="InstitucionAcad_NombInstitucion" class="java.lang.String"/>
+	<field name="InstitucionAcad_TipInstitucion" class="java.lang.String"/>
+	<field name="InstitucionAcad_Tlf" class="java.lang.String"/>
+	<field name="InstitucionAcad_Web" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="27" splitType="Stretch">
+			<staticText>
+				<reportElement x="150" y="0" width="300" height="20" uuid="9d19a31e-0aa0-49b6-8939-dc9e1b722de1"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Instituciones por Tipo]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="300" height="20" uuid="23194f42-a377-48e6-92c3-39935db84a07"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Lista de instituciones:]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="23" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="45" height="20" uuid="f6677fce-e531-4006-9245-86f00469dd76"/>
+				<text><![CDATA[Código]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="45" y="0" width="200" height="20" uuid="a1813a39-963f-4fc5-bc14-7ef49cd041e3"/>
+				<text><![CDATA[Nombre]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="245" y="0" width="80" height="20" uuid="5a58cf8b-26d6-48c4-af61-603e240e2691"/>
+				<text><![CDATA[Tipo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="325" y="0" width="90" height="20" uuid="d1ffa7b0-af3c-4a18-bd41-703395775de0"/>
+				<text><![CDATA[Teléfono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="415" y="0" width="140" height="20" uuid="63a0ca36-6a69-4420-9d48-ed7d55aaa24a"/>
+				<text><![CDATA[Web]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="0" y="0" width="45" height="20" uuid="a7fe0f6a-8bc8-4ff2-871b-f5e06d3c1586"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_IdInstitucion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="45" y="0" width="200" height="20" uuid="2e0a30f2-e003-4603-ae23-e11a02fa6b9f"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_NombInstitucion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="245" y="0" width="80" height="20" uuid="53bd884e-5426-40f7-8654-80bcb6d7e523"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_TipInstitucion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="325" y="0" width="90" height="20" uuid="ce755d60-4541-411b-a55a-8cec73f45b27"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_Tlf}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="415" y="0" width="140" height="20" uuid="e422eb8a-6487-4179-a946-4d38953bfc09"/>
+				<textFieldExpression><![CDATA[$F{InstitucionAcad_Web}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

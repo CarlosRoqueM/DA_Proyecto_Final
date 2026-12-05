@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteRolParametro" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9503e43e-e8bf-4d70-bd16-4fca0769ba63">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="parSueldoMin" class="java.math.BigDecimal"/>
+	<parameter name="parSueldoMax" class="java.math.BigDecimal"/>
+	<queryString>
+		<![CDATA[SELECT IdRol, DescRol, Sueldo
+FROM dbo.Rol
+WHERE Sueldo >= $P{parSueldoMin}
+  AND Sueldo <= $P{parSueldoMax}
+ORDER BY Sueldo
+]]>
+	</queryString>
+	<field name="IdRol" class="java.lang.Integer"/>
+	<field name="DescRol" class="java.lang.String"/>
+	<field name="Sueldo" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="26" width="555" height="29" uuid="8ea03478-562a-450b-98b3-307661456daa"/>
+				<textElement textAlignment="Center">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE ROLES POR RANGO DE SUELDO]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<textField>
+				<reportElement x="38" y="8" width="472" height="20" uuid="24054080-7ff8-450a-8507-f2d641c89e17"/>
+				<textFieldExpression><![CDATA["Sueldo desde S/ " + $P{parSueldoMin} + " hasta S/ " + $P{parSueldoMax}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="38" y="17" width="100" height="20" uuid="48b25311-7387-4ba2-a210-a9ee1d3a0c25"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID Rol]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="17" width="200" height="20" uuid="cc798b52-78a3-4988-9c22-0b6f5c3c3275"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Descripción]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="17" width="120" height="20" uuid="3d4d92d3-f272-4055-9c56-d66999d4c1eb"/>
+				<textElement textAlignment="Right">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sueldo (S/)]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="35" splitType="Stretch">
+			<textField>
+				<reportElement x="38" y="0" width="100" height="20" uuid="2947e394-8f77-48e9-92fd-e67709148c00"/>
+				<textFieldExpression><![CDATA[$F{IdRol}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="160" y="0" width="200" height="20" uuid="0a304170-aa9d-40a3-aa00-2a15ce55d5b3"/>
+				<textFieldExpression><![CDATA[$F{DescRol}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="390" y="0" width="120" height="20" uuid="5d33af00-05f8-4301-9222-5df48c2f1d33"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{Sueldo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

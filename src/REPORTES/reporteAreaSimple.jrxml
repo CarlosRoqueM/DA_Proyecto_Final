@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b16048f8-c8c1-4090-9306-be7376dc4ea9">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     Area."IdArea" AS Area_IdArea,
+     Area."DescArea" AS Area_DescArea,
+     Area."DescSubArea" AS Area_DescSubArea
+FROM
+     "dbo"."Area" Area]]>
+	</queryString>
+	<field name="Area_IdArea" class="java.lang.Integer"/>
+	<field name="Area_DescArea" class="java.lang.String"/>
+	<field name="Area_DescSubArea" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="212" y="32" width="140" height="20" uuid="996ccfda-4863-4919-aaeb-a263f23e8e7f"/>
+				<text><![CDATA[REPORTE SIMPLE AREA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="22" splitType="Stretch">
+			<staticText>
+				<reportElement x="38" y="2" width="100" height="20" uuid="e03b7080-1bb7-448e-a45c-da5fdd84f775"/>
+				<text><![CDATA[Area_IdArea]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="196" y="2" width="100" height="20" uuid="483d908b-9a95-4d8f-8c69-1a1f8a61c047"/>
+				<text><![CDATA[Area_DescArea]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="2" width="100" height="20" uuid="e650a16f-6ecf-4dae-a53c-ed6d6419b283"/>
+				<text><![CDATA[Area_DescSubArea]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="38" y="0" width="100" height="20" uuid="4d4b5923-1e3c-4f89-97ae-9c5c03cb146f"/>
+				<textFieldExpression><![CDATA[$F{Area_IdArea}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="196" y="0" width="100" height="20" uuid="c02f59a4-85ac-43be-b9c3-7287dd024682"/>
+				<textFieldExpression><![CDATA[$F{Area_DescArea}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="380" y="0" width="122" height="20" uuid="83c790c5-3d8b-4edb-a0f5-1b9b20a982c9"/>
+				<textFieldExpression><![CDATA[$F{Area_DescSubArea}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
