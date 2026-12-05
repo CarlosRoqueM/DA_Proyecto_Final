@@ -1,1 +1,5 @@
 /dist/
+/db.properties
+/nbproject/private/
+/_to_delete/
+/build/

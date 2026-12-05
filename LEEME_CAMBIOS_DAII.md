@@ -5,11 +5,11 @@
 ## Importante antes de ejecutar
 
 1. **Respaldo:** usa una copia del proyecto; no reemplaces el ZIP que compartió tu grupo.
-2. **SQL Server:** abre SSMS en la base de datos **BD_RRHH**. Ejecuta primero `sql/01_foto_empleado.sql` y luego `sql/02_usuarios.sql`. Ambos scripts crean estructuras sin borrar registros existentes.
-3. **Conexión:** se eliminó del archivo Java la contraseña SQL que estaba escrita en el proyecto original. Al iniciar se solicitará en una ventana la **contraseña de SQL Server**; solo se conserva en memoria mientras dure la ejecución. El usuario predeterminado de la conexión es `sa` y la ruta es `localhost:1433`, tal como venía en el proyecto. Si tu compañero usa otro SQL Server, puede configurar `RRHH_DB_USER`, `RRHH_DB_URL` y `RRHH_DB_PASSWORD` como variables de entorno, o propiedades `-DRRHH_DB_...` de JVM. Nunca enviar contraseñas en WhatsApp ni adjuntarlas al ZIP.
-4. **Primer administrador:** confirma que existe un empleado en `dbo.Empleado` y anota su `IdEmpleado`. En NetBeans abre `UTIL/CrearAdminInicial.java` y usa `Run File` **una sola vez** para crear el primer usuario con contraseña de mínimo 12 caracteres. No se creó una contraseña por defecto. Después ejecuta el proyecto normalmente (F6): se abre `LoginDialogo` antes del menú. Si ya existe algún usuario, el alta inicial se bloquea.
-5. **Usuarios secundarios:** el administrador puede ir a `KNN (académico) → Administrar usuarios`, registrar usuarios con `IdEmpleado` existente y perfil `ADMIN`, `GERENTE_RRHH` o `CONSULTA`.
-6. **KNN:** ejecuta la aplicación con ADMIN o GERENTE_RRHH y abre `KNN (académico) → Entrenar / Consultar predicción`. Entrena **solo si hay al menos 4 contratos y 2 roles distintos**. Se crea `modelo_knn.csv` en el directorio de ejecución. Luego los usuarios CONSULTA pueden consultar predicciones pero no entrenar. Para probar en otra PC, deben entrenar allí o copiar con autorización el archivo del modelo generado (no contiene nombres ni IDs de empleados).
+2. **SQL Server:** ejecuta `sql/01_foto_empleado.sql`. La base del grupo ya incluye la seguridad (`Seg_*`); `sql/03_seguridad.sql` solo hace falta en una base nueva.
+3. **Conexión:** la aplicación lee `db.url`, `db.user` y `db.password` solo de `db.properties` (no se versiona). Copia `db.properties.example` como `db.properties` en la raíz del proyecto y complétalo. Nunca enviar contraseñas en WhatsApp ni adjuntarlas al ZIP.
+4. **Primer administrador:** en una base restaurada del `.bak` ejecuta `sql/04_clave_jwt.sql` y luego, en NetBeans, `UTIL/CrearAdmin.java` con `Run File`. La columna `ClaveHash` guarda un JWT firmado con la contraseña.
+5. **Usuarios y roles:** `Sesión → Usuarios y roles` (CRUD; la relación se guarda en `Seg_UsuarioRol`). El inicio de sesión genera un JWT HS256 de 1 hora, en memoria.
+6. **KNN:** solo `Administrador` y `Gerente RRHH` entrenan; los demás usuarios con rol solo consultan. Se requieren al menos 4 contratos y 2 roles distintos; el modelo se guarda en `modelo_knn.csv`.
 
 ## Qué se cambió
 
@@ -27,9 +27,9 @@
 
 ### Punto 3 – Login/roles (versión integrada opcional para coordinar con el compañero)
 
-- `sql/02_usuarios.sql`, `DAO/UsuarioDAO.java`, `UTIL/SeguridadClaves.java`, `UTIL/Sesion.java`, `UI/LoginDialogo.java`, `UI/FrmUsuarios.java`, `UTIL/CrearAdminInicial.java`.
-- Login antes de abrir `MDI`; vinculación obligatoria con Empleado; hashes PBKDF2-SHA256 con sal (no contraseñas en texto plano); perfiles separados.
-- No unir automáticamente esta modificación con la rama de tu compañero si él ya programó el punto 3: revisar ambos cambios y escoger una única implementación de login, sin duplicar tablas.
+- `sql/03_seguridad.sql`, `DAO/UsuarioDAO.java`, `UTIL/Jwt.java`, `UTIL/Sesion.java`, `UI/PanelLogin.java`, `UI/FrmUsuarios.java`, `UI/MDI.java`.
+- Login dentro de la ventana principal, antes de mostrar el menú (bloqueo tras 3 intentos); usuarios vinculados a Empleado; menú habilitado según permisos de cada rol. Limitación: dentro de cada mantenimiento aún no se restringen crear/editar/eliminar.
+- La app es de escritorio y se conecta directo a la base: el JWT controla la sesión, no reemplaza una API que valide permisos en el servidor.
 
 ### Punto 5 – KNN (implementación educativa autónoma)
 
@@ -54,3 +54,5 @@
 ## Archivos de NetBeans preservados
 
 `src`, `nbproject`, `build.xml`, `.form`, `drv`, `jdbc` y los reportes existentes. No elimines `*.form` ni cambies manualmente las secciones generadas de los formularios.
+
+- Driver JDBC: `drv/mssql-jdbc-13.4.0.jre11.jar` (reemplaza `sqljdbc41.jar`, que fallaba en Java 11+ al faltar `javax.xml.bind`). Requiere Java 11 o superior.

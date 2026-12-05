@@ -11,12 +11,20 @@ public class MDI extends javax.swing.JFrame {
      */
     FrmReporteFiltradoEmpresa frmReporteFiltradoEmpresa;
     FrmReporteFiltradoInstitucion frmReporteFiltradoInstitucion;
+    /** Contenido normal (el escritorio MDI), que se muestra después de iniciar sesión. */
+    private java.awt.Container principal;
+    private javax.swing.JMenuItem sMnuUsuarios;
+    private static final String TITULO = "Proyecto Final - BD_RRHH";
+
     public MDI() {
         initComponents();
-        this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        principal = getContentPane();
         agregaReportesInstitucion();
         agregaMenuKnn();
-        setTitle(getTitle() + " - " + UTIL.Sesion.nombre() + " (" + UTIL.Sesion.perfil() + ")");
+        setMinimumSize(new java.awt.Dimension(900, 640));
+        setLocationRelativeTo(null);
+        this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        mostrarLogin();
     }
 
     private void agregaMenuKnn() {
@@ -25,10 +33,57 @@ public class MDI extends javax.swing.JFrame {
         predicciones.addActionListener(evt -> abre(new FrmKnn()));
         opciones.add(predicciones);
         jMenuBar5.add(opciones);
-        if ("ADMIN".equals(UTIL.Sesion.perfil())) {
-            javax.swing.JMenuItem usuarios = new javax.swing.JMenuItem("Administrar usuarios");
-            usuarios.addActionListener(evt -> abre(new FrmUsuarios()));
-            opciones.add(usuarios);
+
+        javax.swing.JMenu sesion = new javax.swing.JMenu("Sesión");
+        sMnuUsuarios = new javax.swing.JMenuItem("Usuarios y roles");
+        sMnuUsuarios.addActionListener(evt -> abre(new FrmUsuarios()));
+        sesion.add(sMnuUsuarios);
+        javax.swing.JMenuItem salir = new javax.swing.JMenuItem("Cerrar sesión");
+        salir.addActionListener(evt -> mostrarLogin());
+        sesion.add(salir);
+        jMenuBar5.add(sesion);
+    }
+
+    /** Cierra la sesión y las ventanas abiertas; sin menú hasta volver a ingresar. */
+    private void mostrarLogin() {
+        UTIL.Sesion.cerrar();
+        for (javax.swing.JInternalFrame ventana : escritorio.getAllFrames()) {
+            ventana.dispose();
+        }
+        setJMenuBar(null);
+        PanelLogin login = new PanelLogin(this::mostrarPrincipal);
+        setContentPane(login);
+        setTitle(TITULO);
+        revalidate();
+        repaint();
+        login.enfocar();
+    }
+
+    private void mostrarPrincipal() {
+        aplicarPermisos();
+        setContentPane(principal);
+        setJMenuBar(jMenuBar5);
+        setTitle(TITULO + " - " + UTIL.Sesion.nombre() + " (" + UTIL.Sesion.perfil() + ")");
+        revalidate();
+        repaint();
+    }
+
+    /** Habilita cada opción según el permiso "ver" de los roles del usuario. */
+    private void aplicarPermisos() {
+        permitir("Empleados", sMnuEmpleado);
+        permitir("Curriculum", sMnuCv);
+        permitir("Habilidades", sMnuHabilidad);
+        permitir("Catalogos", sMnuArea, sMnuCargo, sMnuEmpresa, sMnuEstado, sMnuEstadoCiv, sMnuEtnia,
+                sMnuGenero, sMnuInstitucion, sMnuRol, sMnuRequisitoRol, sMnuTipoContrato);
+        permitir("Contratos", sMnuContrato);
+        permitir("Reportes", jMenu1);
+        permitir("Seguridad", sMnuUsuarios);
+    }
+
+    private void permitir(String modulo, javax.swing.JMenuItem... opciones) {
+        boolean puede = UTIL.Sesion.puede(modulo, 'V');
+        for (javax.swing.JMenuItem opcion : opciones) {
+            opcion.setEnabled(puede);
         }
     }
 
@@ -76,6 +131,11 @@ public class MDI extends javax.swing.JFrame {
     }
 
     private void abre(javax.swing.JInternalFrame frm){
+        if (!UTIL.Sesion.autenticado()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "La sesión venció. Vuelva a ingresar.");
+            mostrarLogin();
+            return;
+        }
         this.escritorio.add(frm);
         frm.setVisible(true);
         try{
@@ -678,12 +738,8 @@ try {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                if (LoginDialogo.ingresar()) new MDI().setVisible(true);
-            }
-        });
+        /* La ventana abre en la pantalla de inicio de sesión. */
+        java.awt.EventQueue.invokeLater(() -> new MDI().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

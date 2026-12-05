@@ -9,41 +9,51 @@ import net.sf.jasperreports.engine.util.JRLoader;
 import net.sf.jasperreports.view.JasperViewer;
 
 public class DbBean {
-    String dbURL = System.getProperty("RRHH_DB_URL", valorEnv("RRHH_DB_URL", "jdbc:sqlserver://localhost:1433;databaseName=BD_RRHH"));
-    String dbDriver = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
-    
+    private static final String ARCHIVO_CONFIG = "db.properties";
+
+    private final String dbDriver = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+    private final String dbURL;
+    private final String login;
+    private final String password;
     private Connection dbCon;
-    private String login = System.getProperty("RRHH_DB_USER", valorEnv("RRHH_DB_USER", "sa"));
-    private static String claveEnMemoria;
-    private String password; 
-
-    private static String valorEnv(String nombre, String defecto) {
-        String v = System.getenv(nombre);
-        return v == null || v.trim().isEmpty() ? defecto : v;
-    }
-
-    private static synchronized String obtenerClaveSql() {
-        String propiedad = System.getProperty("RRHH_DB_PASSWORD");
-        if (propiedad != null && !propiedad.isEmpty()) return propiedad;
-        String ambiente = System.getenv("RRHH_DB_PASSWORD");
-        if (ambiente != null && !ambiente.isEmpty()) return ambiente;
-        if (claveEnMemoria == null) {
-            javax.swing.JPasswordField campo = new javax.swing.JPasswordField(20);
-            int opcion = javax.swing.JOptionPane.showConfirmDialog(null, campo,
-                "Clave SQL Server (BD_RRHH) - no se guarda en el proyecto",
-                javax.swing.JOptionPane.OK_CANCEL_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE);
-            if (opcion == javax.swing.JOptionPane.OK_OPTION) {
-                char[] c = campo.getPassword();
-                claveEnMemoria = new String(c);
-                java.util.Arrays.fill(c,'\0');
-            }
-        }
-        return claveEnMemoria;
-    }
 
     public DbBean() {
-        this.password = obtenerClaveSql();
-        // La conexión se abre de forma perezosa al ejecutar conecta().
+        java.util.Properties config = cargarConfig();
+        this.dbURL = obligatorio(config, "db.url");
+        this.login = obligatorio(config, "db.user");
+        this.password = obligatorio(config, "db.password");
+    }
+
+    /** Lee db.properties */
+    private static java.util.Properties cargarConfig() {
+        java.io.File archivo = new java.io.File(ARCHIVO_CONFIG);
+        if (!archivo.isFile()) archivo = new java.io.File("..", ARCHIVO_CONFIG);
+        java.util.Properties config = new java.util.Properties();
+        try (java.io.Reader lector = new java.io.InputStreamReader(
+                new java.io.FileInputStream(archivo), java.nio.charset.StandardCharsets.UTF_8)) {
+            config.load(lector);
+        } catch (java.io.IOException ex) {
+            throw error("No se pudo leer " + ARCHIVO_CONFIG
+                    + ". Copie db.properties.example como db.properties y complételo.");
+        }
+        return config;
+    }
+
+    private static String obligatorio(java.util.Properties config, String clave) {
+        String v = config.getProperty(clave);
+        if (v == null || v.trim().isEmpty()) {
+            throw error("Falta el valor de " + clave + " en " + ARCHIVO_CONFIG);
+        }
+        return v.trim();
+    }
+
+    private static IllegalStateException error(String mensaje) {
+        System.out.println(mensaje);
+        if (!java.awt.GraphicsEnvironment.isHeadless()) {
+            javax.swing.JOptionPane.showMessageDialog(null, mensaje,
+                    "Configuración de base de datos", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+        return new IllegalStateException(mensaje);
     }
     
     public Connection getConexion() {
@@ -63,7 +73,6 @@ public class DbBean {
             System.out.println("Error en clase");
             return false;
         }
-        if (this.password == null) return false;
         try{
             this.dbCon = DriverManager.getConnection(this.dbURL, this.login, this.password);
         }catch(SQLException ex){
@@ -93,7 +102,15 @@ public class DbBean {
         }
     }
     
+    /** Abre la conexión si el DAO no llamó antes a conecta(). */
+    private void asegurarConexion() throws SQLException {
+        if (this.dbCon == null && !conecta()) {
+            throw new SQLException("No se pudo conectar a SQL Server.");
+        }
+    }
+
     public ResultSet resultadoSQL(String sql)throws SQLException{
+        asegurarConexion();
         Statement s = this.dbCon.createStatement();
         ResultSet r = s.executeQuery(sql);
         if(r==null){
@@ -103,6 +120,7 @@ public class DbBean {
         }
     }
     public int ejecutaSQL(String sql)throws SQLException{
+        asegurarConexion();
         Statement s = this.dbCon.createStatement();
         try {
             return s.executeUpdate(sql);
